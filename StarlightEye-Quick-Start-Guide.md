@@ -111,6 +111,8 @@ Once the Raspberry Pi has rebooted, open a terminal window and run the following
 
 `rpicam-still -r -o test.jpg -f -t 0`
 
+If you want to run it through SSH terminal and see the preview on a HDMI monitor like me, you can use:
+`export DISPLAY=:0; rpicam-still -r -o test.jpg -f -t 0`
 
 ## 9. IR filter script install
 Check the following page for IR filter control script: [https://github.com/will127534/StarlightEye/blob/main/software/README.md](https://github.com/will127534/StarlightEye/blob/main/software/README.md)
