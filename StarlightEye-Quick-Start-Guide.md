@@ -84,7 +84,7 @@ To compile and install the kernel driver, execute the provided installation scri
 sudo ./setup.sh
 ```
 
-## 5.c Updating the Boot Configuration
+### 5.c Updating the Boot Configuration
 
 Edit the boot configuration file using the following command:
 
