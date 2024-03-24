@@ -3,6 +3,10 @@
 This quick start guide will help you set up and start using your OneInchEye camera board for Raspberry Pi. Please follow the steps outlined below to set up and start using your camera board.  
 The following guide is assuming your are running [Raspberry Pi OS](https://www.raspberrypi.com/software/) based on bookworm.
 
+Here is a quick summary of all the connectors on the StarlightEye:  
+![](https://github.com/will127534/StarlightEye/blob/images/Cam_Back.jpg)
+
+
 ## 1. Verify Hardware Compatibility
 
 Make sure you are using either RPI5 board or your Raspberry Pi Compute Module 4 board has a 22-pin FPC connector with the same pinout as the Raspberry Pi Compute Module 4 IO Board's CAM1 port.
