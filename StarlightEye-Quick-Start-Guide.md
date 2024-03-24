@@ -113,3 +113,7 @@ Run the following command to reboot the Raspberry Pi:
 Once the Raspberry Pi has rebooted, open a terminal window and run the following command to test the camera:
 
 `rpicam-still -r -o test.jpg -f -t 0`
+
+
+## 8. IR filter script install
+Check the following page for IR filter control script: [https://github.com/will127534/StarlightEye/blob/main/software/README.md](https://github.com/will127534/StarlightEye/blob/main/software/README.md)
