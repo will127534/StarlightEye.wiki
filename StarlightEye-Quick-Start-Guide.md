@@ -13,10 +13,10 @@ Make sure you are using either RPI5 board or your Raspberry Pi Compute Module 4 
 
 ## 2. Assemble the Hardware
 
-2.a Attach the StarlightEye camera board to the Raspberry Pi board using the 22-pin FPC connector to CAM1 connector. The FPC contact should face up rather then down. [Check FPC Guide here](https://github.com/will127534/StarlightEye/wiki/How-to-connect-the-FPC-connector)
-2.b Ensure that the camera board is securely connected and that the pins are properly aligned.
-2.d Connect a 5V power to the StarlightEye.
-2.e The result should look like the following:
+2.a Attach the StarlightEye camera board to the Raspberry Pi board using the 22-pin FPC connector to CAM1 connector. The FPC contact should face up rather then down. [Check FPC Guide here](https://github.com/will127534/StarlightEye/wiki/How-to-connect-the-FPC-connector)  
+2.b Ensure that the camera board is securely connected and that the pins are properly aligned.  
+2.d Connect a 5V power to the StarlightEye.  
+2.e The result should look like the following:  
 ![](https://github.com/will127534/StarlightEye/blob/images/RPI5CAM.jpg)
 
 ## 3. Set Up the Operating System
