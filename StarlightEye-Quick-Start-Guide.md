@@ -26,11 +26,11 @@ Connect your Raspberry Pi Compute Module 4 board to a power source and boot up t
 ## 5. Compile and Install the Camera Driver
 We need to recompile Libcamera and Libcamera-apps/rpicam-apps so that they recognize the IMX585 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX585 (https://github.com/will127534/libcamera).
 
-5.a Install the required dependencies:  
+### 5.a Install the required dependencies:  
 
 `sudo apt install -y libboost-dev libgnutls28-dev openssl libtiff5-dev pybind11-dev qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5 meson cmake python3-yaml python3-ply`  
 
-5.b Clone the forked Libcamera repository and compile it:  
+### 5.b Install forked Libcamera:  
 ```
 cd ~  
 git clone https://github.com/will127534/libcamera.git  
@@ -40,7 +40,7 @@ ninja -C build
 sudo ninja -C build install  
 ```
 
-5.c Compile the libcamera-apps:  
+### 5.c Install forked libcamera-apps:  
 ```
 sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libjpeg-dev libtiff5-dev libpng-dev libepoxy-dev  
 sudo apt install -y meson ninja-build   
@@ -59,7 +59,8 @@ meson compile -C build
 sudo meson install -C build  
 sudo ldconfig 
 ```
-### 5.c Install v4l2-subdevice Drivers
+
+### 5.d Install v4l2-subdevice Drivers
 
 First, install the necessary tools (`linux-headers`, `dkms`, and `git`):
 
