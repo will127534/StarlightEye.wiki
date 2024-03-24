@@ -107,11 +107,10 @@ Run the following command to reboot the Raspberry Pi:
 
 ## 8. Test the Camera
 
-Once the Raspberry Pi has rebooted, open a terminal window and run the following command to test the camera:
-
+Once the Raspberry Pi has rebooted, open a terminal window and run the following command to test the camera:  
 `rpicam-still -r -o test.jpg -f -t 0`
 
-If you want to run it through SSH terminal and see the preview on a HDMI monitor like me, you can use:
+If you want to run it through SSH terminal and see the preview on a HDMI monitor like me, you can use:  
 `export DISPLAY=:0; rpicam-still -r -o test.jpg -f -t 0`
 
 ## 9. IR filter script install
