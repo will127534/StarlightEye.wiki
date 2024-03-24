@@ -1,4 +1,4 @@
-# OneInchEye Quick Start Guide
+# StarlightEye Quick Start Guide
 
 This quick start guide will help you set up and start using your OneInchEye camera board for Raspberry Pi. Please follow the steps outlined below to set up and start using your camera board.  
 The following guide is assuming your are running [Raspberry Pi OS](https://www.raspberrypi.com/software/) based on bookworm.
