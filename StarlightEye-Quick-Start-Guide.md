@@ -69,18 +69,20 @@ sudo ldconfig
 First, install the necessary tools (`linux-headers`, `dkms`, and `git`):
 
 ```bash 
-sudo apt install linux-headers dkms git
+sudo apt install -y linux-headers dkms git
 ```
 
 Clone the repository to your local pi and navigate to the cloned directory:
 
 ```bash
+cd ~
 git clone https://github.com/will127534/imx585-v4l2-driver.git
 cd imx585-v4l2-driver/
 ```
 
 Notes: If you are using kernel V6.1, use the branch kernel_6.1:  
 ```bash
+cd ~
 git clone https://github.com/will127534/imx585-v4l2-driver.git --branch kernel_6.1
 cd imx585-v4l2-driver/
 ```
