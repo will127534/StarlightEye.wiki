@@ -46,16 +46,17 @@ sudo ninja -C build install
 
 ### 5.c Install forked libcamera-apps:  
 ```
-sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libjpeg-dev libtiff5-dev libpng-dev libepoxy-dev  
-sudo apt install -y meson ninja-build   
+sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev
+sudo apt install -y meson ninja-build
+sudo apt install libavcodec-dev libavdevice-dev libavformat-dev libswresample-dev
 cd ~  
 git clone https://github.com/will127534/rpicam-apps.git
 cd rpicam-apps
 ```
 For Raspberry Pi OS:  
-`meson setup build -Denable_libav=true -Denable_drm=true -Denable_egl=true -Denable_qt=true -Denable_opencv=false -Denable_tflite=false`  
+`meson setup build -Denable_libav=enabled -Denable_drm=enabled -Denable_egl=enabled -Denable_qt=enabled -Denable_opencv=disabled -Denable_tflite=disabled`  
 For Raspberry Pi OS Lite:  
-`meson setup build -Denable_libav=false -Denable_drm=true -Denable_egl=false -Denable_qt=false -Denable_opencv=false -Denable_tflite=false`  
+`meson setup build -Denable_libav=disabled -Denable_drm=enabled -Denable_egl=disabled -Denable_qt=disabled -Denable_opencv=disabled -Denable_tflite=disabled`  
 
 Continuing with
 ```
@@ -87,7 +88,6 @@ git clone https://github.com/will127534/imx585-v4l2-driver.git --branch kernel_6
 cd imx585-v4l2-driver/
 ```
 
-
 To compile and install the kernel driver, execute the provided installation script:
 
 ```bash 
@@ -108,7 +108,8 @@ In the opened editor, locate the line containing `camera_auto_detect` and change
 camera_auto_detect=0
 dtoverlay=imx585
 ```
-Side note is that if you want to use Cam/Disp port 0 (Only for RPI5), you can do `dtoverlay=imx585,cam0`
+Side note is that if you want to use Cam/Disp port 0 (Only for RPI5), you can do `dtoverlay=imx585,cam0`  
+Or you have a monochrome IMX585 then you can use `dtoverlay=imx585,mono`, the options can be stacked together like `dtoverlay=imx585,cam0,mono`  
 
 After making these changes, save the file and exit the editor.
 
@@ -128,3 +129,34 @@ If you want to run it through SSH terminal and see the preview on a HDMI monitor
 
 ## 9. IR filter script install
 Check the following page for IR filter control script: [https://github.com/will127534/StarlightEye/blob/main/software/README.md](https://github.com/will127534/StarlightEye/blob/main/software/README.md)
+
+
+
+## Footnote + Troubleshooting steps:
+
+1. "rpicam-apps only supports the raspberry pi platform"
+If you got the "rpicam-apps only supports the raspberry pi platform" error, that can actually mean the driver is not loaded correctly, check if you see the imx283 in dmesg by `dmesg | grep imx283`, you should see some message like:
+
+```
+[    0.536902] platform 1f00128000.csi: Fixed dependency cycle(s) with /axi/pcie@120000/rp1/i2c@80000/imx585@1A
+[    2.807110] rp1-cfe 1f00128000.csi: found subdevice /axi/pcie@120000/rp1/i2c@80000/imx585@1A
+[    2.916981] imx585: loading out-of-tree module taints kernel.
+[    2.939049] imx585 4-001a: IMX585 mono option: 0
+[    3.961770] imx585 4-001a: Device found, ID: 32
+[    3.961807] imx585 4-001a: Pixel Rate : 520560000
+[    3.961813] imx585 4-001a: exposure_max:2230, exposure_min:4, current_exposure:4
+[    3.961817] imx585 4-001a:   VMAX:2250, HMAX:550
+[    3.961821] imx585 4-001a: Setting default HBLANK : 0, VBLANK : 70 with PixelRate: 520560000
+[    3.961834] rp1-cfe 1f00128000.csi: Using sensor imx585 4-001a for capture
+[    5.223994] imx585 4-001a: xfer_func: 0
+[    5.943630] imx585 4-001a: xfer_func: 0
+```
+
+And re-installing the driver + double check the dtoverlay=imx283 should help
+
+2. Kernel header not found
+If you are using a non-release version of Raspberry Pi Kernel, it might not be in the kernel-header package and you will need to download it using `rpi-source` [Github](https://github.com/RPi-Distro/rpi-source)
+
+3. Device not found
+If the system can not detect IMX585, make sure you connect the 5V to a stable source when the system is booting up, if the 5V will be on after the system boot-up then there is no way for the system to detect IMX585.
+
