@@ -46,9 +46,7 @@ sudo ninja -C build install
 
 ### 5.c Install forked libcamera-apps:  
 ```
-sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev
-sudo apt install -y meson ninja-build
-sudo apt install -y libavcodec-dev libavdevice-dev libavformat-dev libswresample-dev
+sudo apt install -y cmake libboost-program-options-dev libdrm-dev libexif-dev libepoxy-dev libjpeg-dev libtiff5-dev libpng-dev meson ninja-build libavcodec-dev libavdevice-dev libavformat-dev libswresample-dev
 cd ~  
 git clone https://github.com/will127534/rpicam-apps.git
 cd rpicam-apps
