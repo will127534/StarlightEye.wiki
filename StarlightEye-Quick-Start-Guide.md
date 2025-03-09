@@ -32,7 +32,7 @@ We need to recompile Libcamera and Libcamera-apps/rpicam-apps so that they recog
 
 ### 5.a Install the required dependencies:  
 
-`sudo apt install -y libboost-dev libgnutls28-dev openssl libtiff5-dev pybind11-dev qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5 meson cmake python3-yaml python3-ply`  
+`sudo apt install -y libboost-dev libgnutls28-dev openssl libtiff5-dev pybind11-dev qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5 meson cmake python3-yaml python3-ply python3-dev python3-jinja2`  
 
 ### 5.b Install forked Libcamera:  
 ```
