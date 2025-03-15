@@ -1,6 +1,6 @@
 # StarlightEye Quick Start Guide
 
-This quick start guide will help you set up and start using your OneInchEye camera board for Raspberry Pi. Please follow the steps outlined below to set up and start using your camera board.  
+This quick start guide will help you set up and start using your StarlightEye camera board for Raspberry Pi. Please follow the steps outlined below to set up and start using your camera board.  
 The following guide is assuming your are running [Raspberry Pi OS](https://www.raspberrypi.com/software/) based on bookworm.
 
 Here is a quick summary of all the connectors on the StarlightEye:  
@@ -25,7 +25,7 @@ Make sure you are using either RPI5 board or your Raspberry Pi Compute Module 4 
 3.b Insert the microSD card (with the flashed OS) into your Raspberry Pi board.
 
 ## 4. Power Up the Raspberry Pi
-Connect your Raspberry Pi Compute Module 4 board to a power source and boot up the operating system.
+Connect your Raspberry Pi to a power source and boot up the operating system.
 
 ## 5. Compile and Install the Camera Driver
 We need to recompile Libcamera and Libcamera-apps/rpicam-apps so that they recognize the IMX585 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX585 (https://github.com/will127534/libcamera).
@@ -133,7 +133,7 @@ Check the following page for IR filter control script: [https://github.com/will1
 ## Footnote + Troubleshooting steps:
 
 1. "rpicam-apps only supports the raspberry pi platform"
-If you got the "rpicam-apps only supports the raspberry pi platform" error, that can actually mean the driver is not loaded correctly, check if you see the imx283 in dmesg by `dmesg | grep imx283`, you should see some message like:
+If you got the "rpicam-apps only supports the raspberry pi platform" error, that can actually mean the driver is not loaded correctly, check if you see the imx585 in dmesg by `dmesg | grep imx585`, you should see some message like:
 
 ```
 [    0.536902] platform 1f00128000.csi: Fixed dependency cycle(s) with /axi/pcie@120000/rp1/i2c@80000/imx585@1A
