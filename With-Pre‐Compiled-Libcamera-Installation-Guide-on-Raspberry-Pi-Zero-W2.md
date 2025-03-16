@@ -67,7 +67,7 @@ If you want to run it through SSH terminal and see the preview on a HDMI monitor
 `export DISPLAY=:0; rpicam-still -r -o test.jpg -f -t 0`
 
 ## 7. IR filter script install
-Enable I2C in raspi-config with `sudo raspi-config`
-Install smbus python package with `sudo apt install python3-smbus`
+Enable I2C in raspi-config with `sudo raspi-config`  
+Install smbus python package with `sudo apt install python3-smbus`  
 Check the following page for IR filter control script: [https://github.com/will127534/StarlightEye/blob/main/software/README.md](https://github.com/will127534/StarlightEye/blob/main/software/README.md)  
 Note that you need to append the cmd with `--i2c-bus 10`
