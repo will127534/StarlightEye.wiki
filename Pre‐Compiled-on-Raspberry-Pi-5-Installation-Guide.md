@@ -11,6 +11,8 @@ sudo apt install -y libqt6widgets6 libqt6core6 libqt6opengl6 libqt6openglwidgets
 ### 2. Download all the binary packages and install them:  
 ```
 wget https://archive.raspberrypi.org/debian/pool/main/r/rpicam-apps/rpicam-apps_1.6.0-2_arm64.deb
+wget https://archive.raspberrypi.org/debian/pool/main/libp/libpisp/libpisp-common_1.0.7-1_all.deb
+wget https://archive.raspberrypi.org/debian/pool/main/libp/libpisp/libpisp1_1.0.7-1_arm64.deb
 wget https://github.com/will127534/libcamera/releases/download/IMX294/libcamera-ipa_0.4.0+rpt20250213-1_arm64.deb
 wget https://github.com/will127534/libcamera/releases/download/IMX294/libcamera-tools_0.4.0+rpt20250213-1_arm64.deb
 wget https://github.com/will127534/libcamera/releases/download/IMX294/libcamera0.4_0.4.0+rpt20250213-1_arm64.deb
