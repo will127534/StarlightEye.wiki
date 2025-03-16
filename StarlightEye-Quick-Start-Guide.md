@@ -6,7 +6,6 @@ The following guide is assuming your are running [Raspberry Pi OS](https://www.r
 Here is a quick summary of all the connectors on the StarlightEye:  
 ![](https://github.com/will127534/StarlightEye/blob/images/Cam_Back.jpg)
 
-
 ## 1. Verify Hardware Compatibility
 
 Make sure you are using either RPI5 board or your Raspberry Pi Compute Module 4 board has a 22-pin FPC connector with the same pinout as the Raspberry Pi Compute Module 4 IO Board's CAM1 port.
@@ -28,6 +27,11 @@ Make sure you are using either RPI5 board or your Raspberry Pi Compute Module 4 
 Connect your Raspberry Pi to a power source and boot up the operating system.
 
 ## 5. Compile and Install the Camera Driver
+
+> #### Pre-Compiled libcamera package install guide (Beta)  
+> [RPI5](https://github.com/will127534/StarlightEye/wiki/Pre%E2%80%90Compiled-on-Raspberry-Pi-5-Installation-Guide)  
+> [RPI Zero W2](https://github.com/will127534/StarlightEye/wiki/Pre%E2%80%90Compiled-on-Raspberry-Pi-ZeroW2-Installation-Guide)  
+
 We need to recompile Libcamera and Libcamera-apps/rpicam-apps so that they recognize the IMX585 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX585 (https://github.com/will127534/libcamera).
 
 ### 5.a Install the required dependencies:  
