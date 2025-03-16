@@ -1,5 +1,6 @@
 What is annoying on RPI Zero W2 is that there is not enough memory to compile the entire libcamera, such that the original setup guide won't work well enough (you can increase the swap and lower the parallel compile number but it is going to take ages to finish). So here is the guide with precompiled package. Note that this is still in beta.
 
+### This is for Raspberry Pi OS lite
 
 ### 1. Install the required dependencies:  
 
