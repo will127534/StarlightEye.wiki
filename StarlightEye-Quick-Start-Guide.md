@@ -39,6 +39,19 @@ We need to recompile Libcamera and Libcamera-apps/rpicam-apps so that they recog
 `sudo apt install -y libboost-dev libgnutls28-dev openssl libtiff5-dev pybind11-dev qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5 meson cmake python3-yaml python3-ply python3-dev python3-jinja2`  
 
 ### 5.b Install forked Libcamera:  
+
+> For those who want to overclock camera frontend in RP1 for 4K60P support:
+> ```
+> cd ~  
+> git clone https://github.com/will127534/libcamera.git --branch overclock_rp1
+> cd libcamera  
+> sudo bash ./install-rp1-overclock.sh
+> meson setup build --buildtype=release -Dpipelines=rpi/vc4,rpi/pisp -Dipas=rpi/vc4,rpi/pisp -Dv4l2=true -Dgstreamer=disabled -Dtest=false -Dlc-compliance=disabled -Dcam=disabled -Dqcam=disabled -Ddocumentation=disabled -Dpycamera=enabled -Dwrap_mode=forcefallback
+> ninja -C build  
+> sudo ninja -C build install  
+> ```
+
+Otherwise, here is the standard version:
 ```
 cd ~  
 git clone https://github.com/will127534/libcamera.git  
