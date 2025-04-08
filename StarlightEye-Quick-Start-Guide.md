@@ -89,19 +89,29 @@ sudo apt install -y linux-headers dkms git
 ```
 
 Clone the repository to your local pi and navigate to the cloned directory:
-
+For Kernel 6.6 (check uname -r output)
 ```bash
 cd ~
 git clone https://github.com/will127534/imx585-v4l2-driver.git
 cd imx585-v4l2-driver/
 ```
 
-Notes: If you are using kernel V6.1, use the branch kernel_6.1:  
+For kernel V6.12, use the branch 6.12.y:  
+```bash
+cd ~
+git clone https://github.com/will127534/imx585-v4l2-driver.git --branch 6.12.y
+cd imx585-v4l2-driver/
+```
+
+If you are using kernel V6.1, use the branch kernel_6.1:  
 ```bash
 cd ~
 git clone https://github.com/will127534/imx585-v4l2-driver.git --branch kernel_6.1
 cd imx585-v4l2-driver/
 ```
+
+
+
 
 To compile and install the kernel driver, execute the provided installation script:
 
