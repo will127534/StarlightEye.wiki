@@ -35,6 +35,7 @@ Additionally to increase the I2C linkspeed, add a line in imx283-overlay.dts or 
                         cam_node: imx283@1a {
 
 ```
+Reinstall the driver with `./setup.sh`  
 
 Next, after reboot RPI, create a post-processing config json file
 
