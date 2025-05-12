@@ -6,7 +6,7 @@ Basically on the new OneInchEye/StarlightEye I've added an ICM42688-P 6-axis IMU
 
 The way I setup the process is via rpicam-apps's post-processing stage, so all the config can be stored in a json file and then pass on to rpicam-vid and it will read the data from IMU and align the data with each frame while saving the data to csv file.
 
-Now the way to align IMU data and camera frames is via connecting the VSYNC output to IMU, but IMU still sampling at its own internal clock(200Hz ODR hard-coded, explain later), but with the VSYNC IMU will measure when the VSYNC event happened and what is the time-delta to the recent sample, such that you can calculate the data when the VSYNC happens with linear interpolation.
+Now the way to align IMU data and camera frames is via connecting the VSYNC output to IMU, but IMU still sampling at its own internal clock(200Hz ODR hard-coded, explain later), but with the VSYNC IMU will measure when the VSYNC event happened and what is the time-delta to the recent sample, such that you can calculate the data when the VSYNC happens with linear interpolation. See TDK [appnote](https://invensense.tdk.com/wp-content/uploads/2023/05/an-000358_icm-42607x-icm-42670x-fsync-user-guide.pdf) for more information.
 
 The higher the ODR, the closer VSYNC is to the last sample but because I want to keep the code simple, it will only read IMU every input frame shows up. The data will store in the IMU FIFO in between the frames and the post-processing stage will read the FIFO content to find the VSYNC flag and calculate. This is why it is currently set at 200Hz ODR to prevent FIFO overflow.
 
