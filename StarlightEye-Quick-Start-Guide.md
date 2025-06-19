@@ -35,9 +35,10 @@ Connect your Raspberry Pi to a power source and boot up the operating system.
 We need to recompile Libcamera and Libcamera-apps/rpicam-apps so that they recognize the IMX585 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX585 (https://github.com/will127534/libcamera).
 
 ### 5.a Install the required dependencies:  
-
-`sudo apt install -y libboost-dev libgnutls28-dev openssl libtiff5-dev pybind11-dev qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5 meson cmake python3-yaml python3-ply python3-dev python3-jinja2`  
-
+```
+sudo apt update  
+sudo apt install -y libboost-dev libgnutls28-dev openssl libtiff5-dev pybind11-dev qtbase5-dev libqt5core5a libqt5gui5 libqt5widgets5 meson cmake python3-yaml python3-ply python3-dev python3-jinja2  
+```
 ### 5.b Install forked Libcamera:  
 
 > For those who want to overclock camera frontend in RP1 for 4K60P support:
