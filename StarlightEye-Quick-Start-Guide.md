@@ -17,7 +17,10 @@ For Ver2.0, please check [here](https://github.com/will127534/OneInchEye/wiki/Ho
 2.b Ensure that the camera board is securely connected and that the pins are properly aligned.  
 2.d (For pre ver2.0)Connect a 5V power to the StarlightEye.  
 2.e The result should look like the following:  
+For Pre 2.0:
 ![](https://github.com/will127534/StarlightEye/blob/images/RPI5CAM.jpg)
+For Ver2.0
+![](https://github.com/user-attachments/assets/dcb1b969-2481-443b-bfce-c145c5c2cb0b)
 
 ## 3. Set Up the Operating System
 
