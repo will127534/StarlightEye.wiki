@@ -5,6 +5,8 @@ The following guide is assuming your are running [Raspberry Pi OS](https://www.r
 
 Here is a quick summary of all the connectors on the StarlightEye:  
 ![](https://github.com/will127534/StarlightEye/blob/images/Cam_Back.jpg)
+![_DSC9406-Edit-2](https://github.com/user-attachments/assets/87b0981c-02cd-41d3-9404-a517cba1e14f)
+
 
 ## 1. Verify Hardware Compatibility
 
