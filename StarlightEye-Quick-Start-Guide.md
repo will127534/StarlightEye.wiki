@@ -99,7 +99,7 @@ Clone the repository to your local pi and navigate to the cloned directory:
 For Kernel 6.6 (check uname -r output)
 ```bash
 cd ~
-git clone https://github.com/will127534/imx585-v4l2-driver.git
+git clone https://github.com/will127534/imx585-v4l2-driver.git --branch 6.6.y
 cd imx585-v4l2-driver/
 ```
 
@@ -110,10 +110,10 @@ git clone https://github.com/will127534/imx585-v4l2-driver.git --branch 6.12.y
 cd imx585-v4l2-driver/
 ```
 
-If you are using kernel V6.1, use the branch kernel_6.1:  
+If you are using kernel V6.1, use the branch 6.1.y:  
 ```bash
 cd ~
-git clone https://github.com/will127534/imx585-v4l2-driver.git --branch kernel_6.1
+git clone https://github.com/will127534/imx585-v4l2-driver.git --branch 6.1.y
 cd imx585-v4l2-driver/
 ```
 
