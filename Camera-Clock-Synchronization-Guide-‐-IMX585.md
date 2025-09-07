@@ -24,6 +24,7 @@ dtoverlay=imx585,sync-mode=internal-follower
 For hardware connection, connect the XVS together like the following with U.FL coax cable jumper:
 ![_DSC9875](https://github.com/user-attachments/assets/892dc131-8004-4d68-9ca0-5176496c12a6)
 
+For image capturing, you can start either of them individually because the sensor is running at it's own clock, only when the follower starts to get the XVS signal it will try to align with it.
 
 ### Example 2: Leader + External
 Cam0 is the leader, Cam1 is fully externally driven:
@@ -40,14 +41,27 @@ Additionally, you will also need to short the jumper on the board that labels fo
 Note that for v1.7 board, please short the JP3:
 ![_DSC9891](https://github.com/user-attachments/assets/aeea87ae-5cb0-4eb2-b686-45ce0613604b)
 
+For image capturing, you will need to start the leader first because the follower sensor depends on the XVS/XHS clock signal and it will not output frame without it.
+
+``` bash
+export DISPLAY=:0;rpicam-still -r -o test_cam0.jpg -t 0 --framerate 10 --cam 0 # <--- Leader needs to start first
+export DISPLAY=:0;rpicam-still -r -o test_cam1.jpg -t 0 --framerate 10 --cam 1
+```
+
+## Some additional notes
+Note that from the libcamera perspective, the follower camera doesn't know what is the current clock rate that the exposure calculation requires, so even if the sensor is fully driven, you still want to keep the framerate input the same so that the auto exposure can have the correct range.  
+
+Additionally because this is a 4K sensor, you will need to keep in mind that by default RP1 can only handles 400Mpix/s, which is about 43FPS @ 4K, so passing two 4K streams you will have to divide the ISP processing bandwidth between them. You can overclock the RP1 here: [gist](https://gist.github.com/will127534/754db4d9d3339689b83e9ab162b8b5ee)  
+
+Finally, you could drive the sensor directly with pulses, just note that you will need 1.8V IO voltage, RP2040 code will be posted sometime later.  
 
 ## Experimental Results
 
-To evaluate the effect of synchronization, we captured an iPhone stopwatch screen simultaneously with two cameras under different modes:  
+To evaluate the effect of synchronization, we captured an iPhone stopwatch screen simultaneously with two cameras (Top Leader, Bottom Follower) under different modes:  
 No sync – each camera free-running on its own clock.  
 Internal-follower – Cam1 aligns vertical sync to Cam0’s XVS.  
 External – Cam1 fully driven by Cam0’s sync signals.  
-follower will in at the bottom of the image.  
+
 
 The frames clearly demonstrate the difference:  
 Without sync, the stopwatch digits drift between cameras (it takes some time to drift, just FYI).  
@@ -56,8 +70,8 @@ Without sync, the stopwatch digits drift between cameras (it takes some time to 
 Internal-follower improves alignment, but minor phase adjustments occur.  
 ![experiment1](https://github.com/user-attachments/assets/83bae427-f6cc-4fc0-9449-b2257a4a3e51)  
 Here is the frame that you can see the phase adjustments at the bottom:  
-![combined_00061](https://github.com/user-attachments/assets/72c51374-0ce5-45cf-9125-6957b44e9914)  
+![combined_00061](https://github.com/user-attachments/assets/058583cd-d4e9-4462-b729-6761b13778c1)  
 
 External mode achieves the tightest lock, with frames nearly identical across sensors.  
 ![experiment2](https://github.com/user-attachments/assets/eca5ee19-a7d3-4d55-be06-9025213eb15c)  
-![combined_00081](https://github.com/user-attachments/assets/ce11adf5-5ec8-4142-bf46-21c13ebc6350)  
+![combined_00081](https://github.com/user-attachments/assets/23a2deae-a951-40b8-a6ca-23fe1b5d9980)  
