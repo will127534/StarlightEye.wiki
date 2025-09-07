@@ -53,7 +53,8 @@ Note that from the libcamera perspective, the follower camera doesn't know what 
 
 Additionally because this is a 4K sensor, you will need to keep in mind that by default RP1 can only handles 400Mpix/s, which is about 43FPS @ 4K, so passing two 4K streams you will have to divide the ISP processing bandwidth between them. You can overclock the RP1 here: [gist](https://gist.github.com/will127534/754db4d9d3339689b83e9ab162b8b5ee)  
 
-Moreover, you could drive the sensor directly with pulses, just note that you will need 1.8V IO voltage, RP2040 code will be posted sometime later.  
+Moreover, you could drive the sensor directly with pulses, just note that you will need 1.8V IO voltage, RP2040 code will be posted sometime later. In the datasheet they specifically called out using the same XCLK input for synchronization, and I have left that option if you swap the R9 and R10, you can use the CLK U.FL connector to supply XCLK directly and bypass the onboard OSC, but at least in my testing I don't think that is strictly necessary. 
+
 Lastly, I did tried to drive between the sensor model (IMX283->IMX585 or IMX585->IMX294), it isn't really working because the minimum Hsync duration is different, and in rpicam I don't think there is a way (yet) to specifically adjust horizontal timing (Hblank), because changing the framerate the driver will always change the Vertical blank and not horizontal.  
 
 
