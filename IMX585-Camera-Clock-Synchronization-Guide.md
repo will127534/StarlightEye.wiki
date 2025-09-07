@@ -1,7 +1,9 @@
 # Camera Synchronization Introduction 
 Many image sensors support synchronization modes so that multiple cameras can operate in phase with one another. This is especially useful for stereo rigs, scientific imaging, or high-speed captures where frame alignment is critical.
 
-This page introduces the synchronization modes supported by the Sony IMX585 driver, explains how to configure them on Raspberry Pi, and shows real-world results.
+This page introduces the synchronization modes supported by the Sony IMX585 driver, explains how to configure them on Raspberry Pi, and shows real-world results.  
+
+Note that this capability is with the latest driver [here](https://github.com/will127534/imx585-v4l2-driver) (Main branch!)
 
 ## Synchronization Modes
 The driver exposes three sync modes, selectable via dtoverlay parameters:
