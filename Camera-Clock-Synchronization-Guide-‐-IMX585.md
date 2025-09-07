@@ -53,7 +53,9 @@ Note that from the libcamera perspective, the follower camera doesn't know what 
 
 Additionally because this is a 4K sensor, you will need to keep in mind that by default RP1 can only handles 400Mpix/s, which is about 43FPS @ 4K, so passing two 4K streams you will have to divide the ISP processing bandwidth between them. You can overclock the RP1 here: [gist](https://gist.github.com/will127534/754db4d9d3339689b83e9ab162b8b5ee)  
 
-Finally, you could drive the sensor directly with pulses, just note that you will need 1.8V IO voltage, RP2040 code will be posted sometime later.  
+Moreover, you could drive the sensor directly with pulses, just note that you will need 1.8V IO voltage, RP2040 code will be posted sometime later.  
+Lastly, I did tried to drive between the sensor model (IMX283->IMX585 or IMX585->IMX294), it isn't really working because the minimum Hsync duration is different, and in rpicam I don't think there is a way (yet) to specifically adjust horizontal timing (Hblank), because changing the framerate the driver will always change the Vertical blank and not horizontal.  
+
 
 ## Experimental Results
 
@@ -61,7 +63,6 @@ To evaluate the effect of synchronization, we captured an iPhone stopwatch scree
 No sync – each camera free-running on its own clock.  
 Internal-follower – Cam1 aligns vertical sync to Cam0’s XVS.  
 External – Cam1 fully driven by Cam0’s sync signals.  
-
 
 The frames clearly demonstrate the difference:  
 Without sync, the stopwatch digits drift between cameras (it takes some time to drift, just FYI).  
