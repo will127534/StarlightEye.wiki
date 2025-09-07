@@ -60,7 +60,7 @@ Lastly, I did tried to drive between the sensor model (IMX283->IMX585 or IMX585-
 
 ## Experimental Results
 
-To evaluate the effect of synchronization, we captured an iPhone stopwatch screen simultaneously with two cameras (Top Leader, Bottom Follower) under different modes:  
+To evaluate the effect of synchronization, we captured an iPhone stopwatch screen simultaneously with two cameras (Right Leader, Left Follower) under different modes:  
 No sync – each camera free-running on its own clock.  
 Internal-follower – Cam1 aligns vertical sync to Cam0’s XVS.  
 External – Cam1 fully driven by Cam0’s sync signals.  
@@ -71,7 +71,7 @@ Without sync, the stopwatch digits drift between cameras (it takes some time to 
 
 Internal-follower improves alignment, but minor phase adjustments occur.  
 ![experiment1](https://github.com/user-attachments/assets/83bae427-f6cc-4fc0-9449-b2257a4a3e51)  
-Here is the frame that you can see the phase adjustments at the bottom:  
+Here is the frame that you can see the phase adjustments at the left:  
 ![combined_00061](https://github.com/user-attachments/assets/058583cd-d4e9-4462-b729-6761b13778c1)  
 
 External mode achieves the tightest lock, with frames nearly identical across sensors.  
