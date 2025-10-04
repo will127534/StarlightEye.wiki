@@ -92,6 +92,11 @@ sudo ldconfig
 First, install the necessary tools (`linux-headers`, `dkms`, and `git`):
 
 ```bash 
+sudo apt install -y dkms git
+```
+Notes: If you are using Raspberry Pi OS release earlier then Trixie:
+
+```bash 
 sudo apt install -y linux-headers dkms git
 ```
 
