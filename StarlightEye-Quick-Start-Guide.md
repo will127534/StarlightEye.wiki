@@ -94,7 +94,7 @@ First, install the necessary tools (`linux-headers`, `dkms`, and `git`):
 ```bash 
 sudo apt install -y dkms git
 ```
-Notes: If you are using Raspberry Pi OS release earlier then Trixie:
+Notes: If you are using Raspberry Pi OS release earlier then Trixie (Released on 2025/10/01):  
 
 ```bash 
 sudo apt install -y linux-headers dkms git
