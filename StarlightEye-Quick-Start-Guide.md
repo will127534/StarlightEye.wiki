@@ -100,30 +100,23 @@ Notes: If you are using Raspberry Pi OS release earlier then Trixie (Released on
 sudo apt install -y linux-headers dkms git
 ```
 
-Clone the repository to your local pi and navigate to the cloned directory:
-For Kernel 6.6 (check uname -r output)
+Check uname -r output, if you are using kernel 6.12 (Raspberry Pi OS Trixie and later release of Boorkworm), use the branch 6.12.y:  
 ```bash
-cd ~
-git clone https://github.com/will127534/imx585-v4l2-driver.git --branch 6.6.y
-cd imx585-v4l2-driver/
-```
-
-For kernel V6.12, use the branch 6.12.y:  
-```bash
-cd ~
 git clone https://github.com/will127534/imx585-v4l2-driver.git --branch 6.12.y
 cd imx585-v4l2-driver/
 ```
 
-If you are using kernel V6.1, use the branch 6.1.y:  
+For Kernel 6.6.y (Earlier release of Raspberry Pi OS Boorkworm):
 ```bash
-cd ~
-git clone https://github.com/will127534/imx585-v4l2-driver.git --branch 6.1.y
+git clone https://github.com/will127534/imx585-v4l2-driver.git --branch 6.6.y
 cd imx585-v4l2-driver/
 ```
 
-
-
+For Kernel 6.1.y (I don't know why you will need this but 6.1.y is still supported):
+```bash
+git clone https://github.com/will127534/imx585-v4l2-driver.git  --branch 6.1.y
+cd imx585-v4l2-driver/
+```
 
 To compile and install the kernel driver, execute the provided installation script:
 
