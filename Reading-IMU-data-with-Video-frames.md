@@ -42,7 +42,8 @@ Next, after reboot RPI, create a post-processing config json file
 `nano ./imu.json`
 
 Here is a example config file
-```                                                                 {
+```                                                                 
+{
     "imu_sync": {
       "i2c_device_path": "/dev/i2c-4",
       "filename": "test.csv",
