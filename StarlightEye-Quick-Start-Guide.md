@@ -34,10 +34,6 @@ Connect your Raspberry Pi to a power source and boot up the operating system.
 
 ## 5. Compile and Install the Camera Driver
 
-> #### Pre-Compiled libcamera package install guide (Beta)  
-> [RPI5](https://github.com/will127534/StarlightEye/wiki/Pre%E2%80%90Compiled-on-Raspberry-Pi-5-Installation-Guide)  
-> [RPI Zero W2](https://github.com/will127534/StarlightEye/wiki/Pre%E2%80%90Compiled-on-Raspberry-Pi-ZeroW2-Installation-Guide)  
-
 We need to recompile Libcamera and Libcamera-apps/rpicam-apps so that they recognize the IMX585 sensor. The following steps are similar to the [Libcamera Compile Guide](https://www.raspberrypi.com/documentation/computers/camera_software.html#building-libcamera-and-libcamera-apps), but the repository is changed to a forked version that supports IMX585 (https://github.com/will127534/libcamera).
 
 ### 5.a Install the required dependencies:  
@@ -47,18 +43,6 @@ sudo apt install -y libboost-dev libgnutls28-dev openssl libtiff5-dev pybind11-d
 ```
 ### 5.b Install forked Libcamera:  
 
-> For those who want to overclock camera frontend in RP1 for 4K60P support:
-> ```
-> cd ~  
-> git clone https://github.com/will127534/libcamera.git --branch overclock_rp1
-> cd libcamera  
-> sudo bash ./install-rp1-overclock.sh
-> meson setup build --buildtype=release -Dpipelines=rpi/vc4,rpi/pisp -Dipas=rpi/vc4,rpi/pisp -Dv4l2=enabled -Dgstreamer=disabled -Dtest=false -Dlc-compliance=disabled -Dcam=disabled -Dqcam=disabled -Ddocumentation=disabled -Dpycamera=enabled -Dwrap_mode=forcefallback
-> ninja -C build  
-> sudo ninja -C build install  
-> ```
-
-Otherwise, here is the standard version:
 ```
 cd ~  
 git clone https://github.com/will127534/libcamera.git  
