@@ -84,7 +84,7 @@ Notes: If you are using Raspberry Pi OS release earlier then Trixie (Released on
 sudo apt install -y linux-headers dkms git
 ```
 
-Check uname -r output, if you are using kernel 6.12 (Raspberry Pi OS Trixie and later release of Boorkworm), use the branch 6.12.y:  
+Check uname -r output, if you are using kernel 6.12 or 6.18 (Raspberry Pi OS Trixie and later release of Boorkworm), use the branch 6.12.y:  
 ```bash
 git clone https://github.com/will127534/imx585-v4l2-driver.git --branch 6.12.y
 cd imx585-v4l2-driver/
